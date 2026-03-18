@@ -4,29 +4,6 @@ Este é o repositório principal do **Transaction Ledger**, um serviço essencia
 
 ---
 
-## ✅ Matriz de Requisitos Atendidos (Desafio Banco)
-
-Nossa implementação supera a fundação estrutural solicitada, adotando padrões que suportam grandes tráfegos empresariais com total confiabilidade.
-
-**Requisitos Funcionais:**
-- [x] **Criação de Ordem:** Endpoint `POST /service-orders/` desenvolvido em *FastAPI* utilizando Pydantic para validação robusta de Schema.
-- [x] **Identificação de Solicitante Externa:** Integração simulada via HTTP ao *Wiremock*.
-- [x] **Publicação do Evento:** Emissão do pacote de sucesso encaminhado ao modelo *Publisher/Subscriber* implementado com AWS SQS. (Padrão: Transactional Outbox).
-- [x] **Idempotência de Negócio:** Tratamento assíncrono evitado. Duplicidade travada diretamente na gravação do banco (DynamoDB `Conditional Writes`) blindando contra duplas postagens na interface ou Gateway. Retorno elegante de status *200 OK* na conciliação.
-
-**Requisitos Não-Funcionais:**
-- [x] **Observabilidade:** Logs estruturados granulares e retenção de logs da infraestrutura baseada no **Amazon CloudWatch**.
-- [x] **Tratamento de Falhas:** Proteção extensiva empregando **Circuit Breakers** na comunicação externa (evitando Cascatas de timeouts). *Dead Letter Queues (DLQs)* para fluxos de processamento em retentativas mortas visando prevenir envenenamento das filas.
-- [x] **Baixo Acoplamento e Testabilidade:** Refatorado em **Clean Architecture** e princípios *SOLID*. Injeção de dependências e Ports na camada de Aplicação. Testes isoláveis utilizando *Pytest* e injeção de *Mocks*.
-
-**Entregáveis:**
-- [x] **Diagramas C4:** Níveis de Container (2) e de Componentes (3) embutidos nesta documentação e arquivos-fonte isolados.
-- [x] **Código com Camadas Definidas:** Separação canônica `/domain`, `/application`, `/infrastructure` e `/presentation`.
-- [x] **Testes Unitários:** Ampla cobertura nas Use Cases, Ports e Handlers.
-- [x] **README Extenso:** Explicando as nuances operacionais e de tomada de decisão estruturais (ADRs).
-
----
-
 ## 🚀 Como Executar o Projeto
 
 O projeto utiliza **Python 3.12+** e **Poetry** como gerenciador de dependências.
@@ -79,6 +56,9 @@ Para emular o ambiente de produção da AWS localmente, utilizamos o `docker-com
    k6 run stress.js
    ```
 ---
+# Diagramas
+
+Os diagramas podem ser visualizados abaixo pelo código do mermaid ou dentro da pasta [diagrams](./diagrams)
 
 ## 🏗️ 1. Diagramas de Arquitetura (C4 Model)
 
